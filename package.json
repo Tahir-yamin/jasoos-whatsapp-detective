@@ -1,0 +1,17 @@
+{
+  "name": "jasoos-detective",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port=3000 --host=0.0.0.0",
+    "build": "mkdir -p dist && cp index.html styles.css *.js hacker-meme.png fail-meme.png success-meme.png *.gif *.png dist/",
+    "preview": "vite preview",
+    "start": "node server.js",
+    "clean": "rm -rf dist",
+    "lint": "tsc --noEmit || true"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

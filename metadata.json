@@ -1,0 +1,6 @@
+{
+  "name": "Jasoos: The WhatsApp Detective",
+  "description": "HTML5 game where the player acts as a Pakistani FIA Cybercrime Agent to debunk WhatsApp scams using the Gemini 2.0 Flash API.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIA | Cyber-Intelligence Forensic Suite</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="industrial-mode">
+    <div class="system-grid"></div>
+
+    <div class="app-container">
+        <!-- TOP NAVIGATION / STATUS -->
+        <header class="status-header">
+            <div class="unit-identifier">
+                <span class="agency-tag">FEDERAL INVESTIGATIVE AGENCY</span>
+                <span class="unit-tag">CYBER FORENSICS UNIT_09</span>
+            </div>
+            <div class="header-controls">
+                <div id="system-clock">00:00:00</div>
+                <button id="lang-toggle" class="control-btn">اردو</button>
+            </div>
+        </header>
+
+        <main class="main-interface">
+            <!-- AUTHORIZATION SCREEN -->
+            <section id="setup-screen" class="screen active">
+                <div class="auth-box">
+                    <div class="seal-container">
+                        <img src="fia_seal.png" alt="FIA OFFICIAL SEAL" class="official-seal">
+                    </div>
+                    <div class="auth-details">
+                        <h1 id="ui-welcome">SYSTEM AUTHORIZATION</h1>
+                        <p id="ui-desc">IDENTIFY DIGITAL FRAUD. EXECUTE FORENSIC VERIFICATION PROTOCOLS.</p>
+                        
+                        <div class="tier-selector">
+                            <button class="tier-btn active" data-diff="easy">TIER_1_SCRUTINY</button>
+                            <button class="tier-btn" data-diff="medium">TIER_2_ANALYSIS</button>
+                            <button class="tier-btn" data-diff="hard">TIER_3_DEEP_SEARCH</button>
+                        </div>
+                        
+                        <button id="btn-start" class="btn-primary">AUTHORIZE INTERFACE</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FORENSIC DASHBOARD -->
+            <section id="game-screen" class="screen">
+                <div class="forensic-grid">
+                    <!-- LEFT: OPERATIONAL STATUS -->
+                    <aside class="panel left-panel">
+                        <div class="panel-tag">OPERATIONAL_STATUS</div>
+                        <div class="data-block">
+                            <div class="data-label" id="ui-rank-label">CLEARANCE_LEVEL</div>
+                            <div class="data-value" id="rank-val">LEVEL_01</div>
+                            <div class="meter-outer"><div id="xp-fill" class="meter-inner"></div></div>
+                        </div>
+                        <div class="data-block">
+                            <div class="data-label" id="ui-lives-label">SYSTEM_STABILITY</div>
+                            <div id="stability-indicator" class="stability-meter">
+                                <div class="stab-segment active"></div>
+                                <div class="stab-segment active"></div>
+                                <div class="stab-segment active"></div>
+                            </div>
+                        </div>
+                        <div class="data-block">
+                            <div class="data-label" id="ui-xp-label">INTEL_QUOTIENT</div>
+                            <div class="data-value" id="xp-val">0000</div>
+                        </div>
+                    </aside>
+
+                    <!-- CENTER: SIGNAL INTERCEPT -->
+                    <section class="panel center-panel">
+                        <div class="intercept-window">
+                            <div class="panel-tag">ENCRYPTED_SIGNAL_INTERCEPT <span id="timer-label">45s</span></div>
+                            <div id="chat-container" class="intercept-stream"></div>
+                        </div>
+                        
+                        <div class="decision-hub">
+                            <button class="action-btn danger-action" id="btn-verdict-scam">
+                                <span id="ui-verdict-scam">CONFIRM_SCAM</span>
+                            </button>
+                            <button class="action-btn success-action" id="btn-verdict-legit">
+                                <span id="ui-verdict-legit">VERIFY_REAL</span>
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- RIGHT: ANALYSIS SUITE -->
+                    <aside class="panel right-panel">
+                        <div class="panel-tag" id="ui-toolkit-title">ANALYSIS_SUITE</div>
+                        <div class="tool-list">
+                            <button class="tool-btn" data-tool="trace">TRACE_IP_ORIGIN</button>
+                            <button class="tool-btn" data-tool="links">SCAN_METADATA</button>
+                            <button class="tool-btn" data-tool="logic">SEMANTIC_AUDIT</button>
+                        </div>
+                        <div class="panel-tag" id="ui-evidence-title">FORENSIC_LOG</div>
+                        <div id="verdict-list" class="evidence-log"></div>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- SYSTEM LOCKDOWN -->
+            <section id="gameover-screen" class="screen">
+                <div class="auth-box lockdown">
+                    <h1 id="ui-gameover">SYSTEM LOCKDOWN</h1>
+                    <p id="ui-final-score">OPERATIONAL STABILITY CRITICAL. ACCESS REVOKED.</p>
+                    <button id="btn-restart" class="btn-primary lockdown-btn">RE-AUTHORIZE</button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="system-footer">
+            <span class="footer-segment">ENCRYPTION: <span class="text-glow">AES-256</span></span>
+            <span class="footer-segment">STATUS: <span class="text-glow">OPERATIONAL</span></span>
+            <span class="footer-segment">LOG: <span id="ticker-log" class="text-glow">AWAITING_SIGNAL_LOCK...</span></span>
+        </footer>
+    </div>
+
+    <!-- FORENSIC FEEDBACK (INTEGRATED MODAL) -->
+    <div id="feedback-overlay" class="feedback-modal">
+        <div class="modal-content">
+            <div id="feedback-visual" class="modal-visual"></div>
+            <div id="feedback-text" class="modal-text"></div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="audio.js?v=3.5"></script>
+    <script src="memes.js?v=3.5"></script>
+    <script src="urdu-i18n.js?v=3.5"></script>
+    <script src="api.js?v=3.5"></script>
+    <script src="game.js?v=3.5"></script>
+    <script>
+        setInterval(() => {
+            const clock = document.getElementById('system-clock');
+            if (clock) clock.textContent = new Date().toLocaleTimeString();
+        }, 1000);
+    </script>
+</body>
+</html>

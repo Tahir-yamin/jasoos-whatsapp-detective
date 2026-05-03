@@ -1,0 +1,510 @@
+/* ==========================================================================
+   JASOOS: THE WHATSAPP DETECTIVE - INDUSTRIAL DESIGN SYSTEM (FIA v2.0)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap');
+
+:root {
+    /* Sovereign Industrial Palette */
+    --bg-dark: #050505;
+    --panel-bg: rgba(10, 10, 10, 0.85);
+    --accent-blue: #00d4ff;
+    --accent-red: #ff3e3e;
+    --accent-green: #00ff9d;
+    --text-primary: #e0e0e0;
+    --text-dim: #888888;
+    --border-glow: rgba(0, 212, 255, 0.2);
+    --border-strong: rgba(255, 255, 255, 0.1);
+    
+    /* Typography */
+    --font-mono: 'JetBrains+Mono', monospace;
+    --font-sans: 'Outfit', sans-serif;
+    --font-urdu: 'Noto Nastaliq Urdu', serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    cursor: crosshair;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Background System Grid */
+.system-grid {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        linear-gradient(rgba(0, 212, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 212, 255, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Container */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 10px;
+}
+
+/* ==========================================================================
+   HEADER
+   ========================================================================== */
+.status-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    background: var(--panel-bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    margin-bottom: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.unit-identifier {
+    display: flex;
+    flex-direction: column;
+}
+
+.agency-tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--accent-blue);
+    letter-spacing: 2px;
+}
+
+.unit-tag {
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+#system-clock {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--text-dim);
+}
+
+/* ==========================================================================
+   SCREENS
+   ========================================================================== */
+.screen {
+    display: none;
+    flex: 1;
+    overflow: hidden;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* Auth Box / Setup */
+.auth-box {
+    margin: auto;
+    width: 600px;
+    background: var(--panel-bg);
+    border: 1px solid var(--border-strong);
+    padding: 40px;
+    border-radius: 8px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    animation: fadeIn 0.5s ease-out;
+}
+
+.seal-container {
+    margin-bottom: 30px;
+}
+
+.official-seal {
+    width: 150px;
+    filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.3));
+    animation: pulse 4s infinite ease-in-out;
+}
+
+.auth-details h1 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.auth-details p {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    margin-bottom: 30px;
+}
+
+/* ==========================================================================
+   INDUSTRIAL PANELS
+   ========================================================================== */
+.forensic-grid {
+    display: grid;
+    grid-template-columns: 280px 1fr 300px;
+    gap: 10px;
+    height: 100%;
+}
+
+.panel {
+    background: var(--panel-bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    backdrop-filter: blur(5px);
+}
+
+.panel-tag {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 8px 15px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-dim);
+    border-bottom: 1px solid var(--border-strong);
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Data Blocks */
+.data-block {
+    padding: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.data-label {
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    margin-bottom: 5px;
+    font-family: var(--font-mono);
+}
+
+.data-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--accent-blue);
+}
+
+/* Stability Meter */
+.stability-meter {
+    display: flex;
+    gap: 5px;
+    margin-top: 5px;
+}
+
+.stab-segment {
+    flex: 1;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+}
+
+.stab-segment.active {
+    background: var(--accent-green);
+    box-shadow: 0 0 10px var(--accent-green);
+}
+
+.stab-segment.danger {
+    background: var(--accent-red);
+    box-shadow: 0 0 10px var(--accent-red);
+}
+
+/* ==========================================================================
+   CHAT INTERCEPT
+   ========================================================================== */
+.intercept-window {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.intercept-stream {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.msg {
+    max-width: 80%;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    position: relative;
+    animation: slideIn 0.3s ease-out;
+}
+
+.msg-in {
+    align-self: flex-start;
+    background: #202c33;
+    color: #e9edef;
+    border-bottom-left-radius: 2px;
+}
+
+.msg-out {
+    align-self: flex-end;
+    background: #005c4b;
+    color: #e9edef;
+    border-bottom-right-radius: 2px;
+}
+
+/* Decision Hub */
+.decision-hub {
+    padding: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border-top: 1px solid var(--border-strong);
+}
+
+.action-btn {
+    padding: 18px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+}
+
+.danger-action {
+    background: rgba(255, 62, 62, 0.1);
+    color: var(--accent-red);
+    border-color: rgba(255, 62, 62, 0.3);
+}
+
+.danger-action:hover {
+    background: var(--accent-red);
+    color: white;
+    box-shadow: 0 0 20px var(--accent-red);
+}
+
+.success-action {
+    background: rgba(0, 255, 157, 0.1);
+    color: var(--accent-green);
+    border-color: rgba(0, 255, 157, 0.3);
+}
+
+.success-action:hover {
+    background: var(--accent-green);
+    color: black;
+    box-shadow: 0 0 20px var(--accent-green);
+}
+
+/* ==========================================================================
+   ANALYSIS TOOLS
+   ========================================================================== */
+.tool-list {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tool-btn {
+    width: 100%;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-strong);
+    color: var(--text-dim);
+    text-align: left;
+    font-size: 0.8rem;
+    font-family: var(--font-mono);
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.tool-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+    border-color: var(--accent-blue);
+}
+
+/* ==========================================================================
+   FEEDBACK MODAL - EXTREME FUN EDITION
+   ========================================================================== */
+.feedback-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(20px);
+    animation: modalPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.feedback-modal.active {
+    display: flex;
+}
+
+.modal-content {
+    max-width: 600px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+}
+
+.modal-visual img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    border: 4px solid var(--accent-blue);
+    box-shadow: 0 0 50px rgba(0, 212, 255, 0.5);
+    animation: gifPulse 2s infinite ease-in-out;
+}
+
+.scanning-loader {
+    font-family: var(--font-mono);
+    color: var(--accent-blue);
+    font-size: 1.2rem;
+    padding: 40px;
+    border: 2px dashed var(--accent-blue);
+    border-radius: 8px;
+    animation: blink 0.5s infinite alternate;
+}
+
+@keyframes blink {
+    from { opacity: 0.3; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.modal-text {
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 0 0 10px currentColor;
+    margin-top: 10px;
+}
+
+@keyframes modalPop {
+    from { opacity: 0; transform: scale(0.8) rotate(-2deg); }
+    to { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes gifPulse {
+    0% { transform: scale(1); filter: brightness(1); }
+    50% { transform: scale(1.05); filter: brightness(1.2); }
+    100% { transform: scale(1); filter: brightness(1); }
+}
+
+/* ==========================================================================
+   BUTTONS & UTILS
+   ========================================================================== */
+.btn-primary {
+    background: var(--accent-blue);
+    color: black;
+    border: none;
+    padding: 15px 40px;
+    font-weight: 700;
+    border-radius: 4px;
+    letter-spacing: 1px;
+    transition: all 0.3s;
+}
+
+.btn-primary:hover {
+    background: white;
+    box-shadow: 0 0 30px var(--accent-blue);
+    transform: translateY(-2px);
+}
+
+.tier-selector {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    justify-content: center;
+}
+
+.tier-btn {
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    color: var(--text-dim);
+    padding: 8px 15px;
+    font-size: 0.7rem;
+    font-family: var(--font-mono);
+    border-radius: 4px;
+}
+
+.tier-btn.active {
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+    background: rgba(0, 212, 255, 0.1);
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.system-footer {
+    display: flex;
+    gap: 30px;
+    padding: 10px 20px;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    background: var(--panel-bg);
+    border-top: 1px solid var(--border-strong);
+}
+
+.text-glow {
+    color: var(--accent-blue);
+    text-shadow: 0 0 5px var(--accent-blue);
+}
+
+/* ==========================================================================
+   URDU SUPPORT
+   ========================================================================== */
+body.urdu-mode {
+    font-family: var(--font-urdu);
+    direction: rtl;
+}
+
+body.urdu-mode .data-value,
+body.urdu-mode .panel-tag,
+body.urdu-mode .agency-tag {
+    font-family: var(--font-urdu);
+    font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   ANIMATIONS
+   ========================================================================== */
+@keyframes pulse {
+    0% { opacity: 0.8; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.05); }
+    100% { opacity: 0.8; transform: scale(1); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+}
